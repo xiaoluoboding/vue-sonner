@@ -80,9 +80,9 @@
     "vue-tsc": "^2.2.12"
   },
   "peerDependencies": {
-    "@nuxt/kit": "^4.0.3",
-    "@nuxt/schema": "^4.0.3",
-    "nuxt": "^4.0.3"
+    "@nuxt/kit": "^4.0.3 || ^5.0.0-0",
+    "@nuxt/schema": "^4.0.3 || ^5.0.0-0",
+    "nuxt": "^4.0.3 || ^5.0.0-0"
   },
   "peerDependenciesMeta": {
     "@nuxt/kit": {
