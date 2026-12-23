@@ -30,12 +30,13 @@
         v-bind="$attrs"
         @blur="onBlur"
         @focus="onFocus"
-        @mouseenter="handleMouseEnter"
-        @mousemove="handleMouseEnter"
-        @mouseleave="handleMouseLeave"
+        @pointerenter="handleMouseEnter"
+        @pointermove="handleMouseEnter"
+        @pointerleave="handleMouseLeave"
         @dragend="handleDragEnd"
         @pointerdown="onPointerDown"
         @pointerup="handlePointerUp"
+        @pointercancel="handlePointerUp"
       >
         <template v-for="(toast, idx) in filteredToasts(pos, index)" :key="toast.id">
           <Toast
