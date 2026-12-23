@@ -288,3 +288,40 @@ test.describe('Basic functionality', () => {
     ).toHaveCount(1)
   })
 })
+
+test.describe('Touch interaction', () => {
+  test.use({ hasTouch: true })
+
+  test('toast auto closes after being tapped on a touch device', async ({
+    page,
+  }) => {
+    await page.getByTestId('default-button').tap()
+    const toast = page.locator('[data-sonner-toast]')
+    await expect(toast).toHaveCount(1)
+
+    await toast.tap()
+
+    await expect(toast).toHaveAttribute('data-expanded', 'false')
+    await expect(toast).toHaveCount(0)
+  })
+
+  test('toast auto closes after a touch is cancelled', async ({ page }) => {
+    await page.getByTestId('default-button').tap()
+    const toast = page.locator('[data-sonner-toast]')
+    await expect(toast).toHaveCount(1)
+
+    const box = await toast.boundingBox()
+    if (!box) throw new Error('toast has no bounding box')
+    const client = await page.context().newCDPSession(page)
+    await client.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }],
+    })
+    await client.send('Input.dispatchTouchEvent', {
+      type: 'touchCancel',
+      touchPoints: [],
+    })
+
+    await expect(toast).toHaveCount(0)
+  })
+})
